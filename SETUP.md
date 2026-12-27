@@ -78,6 +78,6 @@ Turn off sleep in Windows power settings during long runs, and close games and o
 
 - **The download asks you to sign in or gives a 401 or 403 error.** Public datasets normally need no account. If it happens, download the zip from https://www.kaggle.com/datasets/kmader/rsna-bone-age in your browser, unzip it, and put that folder's path in `DATA_DIR` in the notebook's first code cell.
 - **The last cell says `nvidia-smi` did not run.** Install the current driver from https://www.nvidia.com/drivers. Step 1 still works without it.
-- **Training stops because the loss or predictions became NaN.** Some GTX 16 cards have trouble with 16-bit precision. The script tests for this at the start, but if it still happens, delete that run's folder in `outputs` and run again with `--amp off`.
+- **Training stops because the loss or predictions became NaN.** 16-bit precision can cause this. The script turns it off on GTX 16 cards and tests it on others, but if it still happens, delete that run's folder in `outputs` and run again with `--amp off`.
 - **Training stops with "out of memory".** Add `--batch 2`, or `--batch 1` if needed.
 - **`train.py` can't find the training images.** If you set `DATA_DIR` in the notebook, add `--data` with the same folder.
