@@ -86,7 +86,7 @@ def build(predictor):
                 sex = gr.Radio(["Boy", "Girl"], label="Sex")
                 with gr.Row():
                     years = gr.Number(None, label="Real age: years (optional)", minimum=0, maximum=20, precision=0)
-                    months = gr.Number(None, label="Months (optional)", minimum=0, maximum=11, precision=0)
+                    months = gr.Number(None, label="Months (optional)", minimum=0, maximum=240, precision=0)
                 button = gr.Button("Predict bone age", variant="primary")
             with gr.Column():
                 result = gr.Markdown()
