@@ -19,7 +19,8 @@ Mean absolute error on the validation set, in months. Lower is better.
 
 | | All | Boys | Girls |
 |---|---|---|---|
-| Always the average | to come | to come | to come |
+| Always the average | 33.5 | 35.9 | 30.8 |
+| Average for the child's sex | 32.2 | 33.6 | 30.6 |
 | ResNet-50 + sex, 256 px | to come | to come | to come |
 | ResNet-50 + sex, 512 px | to come | to come | to come |
 
