@@ -29,6 +29,7 @@ def parse_args():
     p.add_argument("--amp", choices=["auto", "on", "off"], default="auto",
                    help="16-bit precision; auto turns it off on GTX 16 cards, which can give NaN, and tests it on others")
     p.add_argument("--contrast", action="store_true", help="even out the contrast of faint X-rays")
+    p.add_argument("--no-sex", action="store_true", help="hide the child's sex, to measure how much it helps")
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--data", default="data", help="dataset folder")
     p.add_argument("--init", help="start from the weights of an earlier run")
@@ -125,9 +126,12 @@ def main():
     make = lambda d, is_train: HandDataset(cache, d.row, d.male, (d.boneage - mean) / std, is_train)
     baseline = score(np.full(len(val), mean), val)
 
-    model = BoneAgeNet(pretrained=not (a.no_pretrained or a.init or a.resume)).to(device)
+    model = BoneAgeNet(pretrained=not (a.no_pretrained or a.init or a.resume), use_sex=not a.no_sex).to(device)
     if a.init and not a.resume:
-        model.load_state_dict(torch.load(a.init, map_location=device, weights_only=True)["model"])
+        ck = torch.load(a.init, map_location=device, weights_only=True)
+        if ck.get("use_sex", True) == a.no_sex:
+            raise SystemExit("--init needs a run with the same --no-sex setting, or the comparison isn't fair.")
+        model.load_state_dict(ck["model"])
 
     if device.type == "cuda":
         # Without a cap, Windows quietly spills into system memory and training crawls.
@@ -162,6 +166,8 @@ def main():
             raise SystemExit(f"This run used --size {ck['size']} --epochs {ck['epochs']}. Use the same values.")
         if ck.get("contrast", False) != a.contrast:
             raise SystemExit(f"This run was started {'without' if a.contrast else 'with'} --contrast. Do the same now.")
+        if ck.get("use_sex", True) == a.no_sex:
+            raise SystemExit(f"This run was started {'without' if a.no_sex else 'with'} --no-sex. Do the same now.")
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"])
@@ -207,6 +213,7 @@ def main():
               f"(boys {mae['boys']:.2f}, girls {mae['girls']:.2f})  {minutes:.1f} min", flush=True)
 
         info = {"model": model.state_dict(), "size": a.size, "contrast": a.contrast,
+                "use_sex": not a.no_sex,
                 "mean": mean, "std": std}
         if mae["all"] < best:
             best = mae["all"]

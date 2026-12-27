@@ -99,8 +99,9 @@ class HandDataset(torch.utils.data.Dataset):
 class BoneAgeNet(torch.nn.Module):
     """ResNet-50 image features combined with the child's sex."""
 
-    def __init__(self, pretrained=True):
+    def __init__(self, pretrained=True, use_sex=True):
         super().__init__()
+        self.use_sex = use_sex
         self.cnn = torchvision.models.resnet50(weights="IMAGENET1K_V2" if pretrained else None)
         n = self.cnn.fc.in_features
         self.cnn.fc = torch.nn.Identity()
@@ -120,4 +121,6 @@ class BoneAgeNet(torch.nn.Module):
     def forward(self, x, male):
         """x: uint8 grayscale images, shape (batch, 1, height, width)."""
         x = (x.float() / 255 - self.mean) / self.std     # one gray channel becomes three
+        if not self.use_sex:             # same network, but every child looks the same to it
+            male = torch.full_like(male, 0.5)
         return self.head(torch.cat([self.cnn(x), torch.relu(self.sex(male))], 1)).squeeze(1)
