@@ -22,9 +22,20 @@ Mean absolute error on the validation set, in months. Lower is better.
 | Always the average | 33.5 | 35.9 | 30.8 |
 | Average for the child's sex | 32.2 | 33.6 | 30.6 |
 | ResNet-50 + sex, 256 px | 6.76 | 6.48 | 7.09 |
-| ResNet-50 + sex, 512 px | to come | to come | to come |
+| **ResNet-50 + sex, 512 px** | **6.14** | **6.06** | **6.23** |
 
 The best epoch is chosen on the same validation set, so these scores are slightly optimistic.
+
+### What the model gets wrong
+
+- **Younger boys look too old to it.** Boys with a true bone age of 2 to 10 years are guessed 4 to 7 months too old on average.
+- **Teenage girls look too young.** Girls aged 12 to 14 are guessed 4 months too young on average.
+- **It does best at 14 to 16 years,** with average errors of 3.7 months for boys and 3.8 for girls.
+- **A few X-rays are far off.** The largest error is 45 months.
+
+### Where it looks
+
+In Grad-CAM heatmaps of eight validation X-rays, most of the influence falls on the knuckles and wrist, including the growth areas at the ends of the bones. Some also falls near the "L" marker in the image, which carries no information about age.
 
 ## Run it
 
