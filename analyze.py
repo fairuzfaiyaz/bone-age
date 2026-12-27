@@ -80,7 +80,8 @@ def compare(df, name, other_name):
     print("\nValidation mean absolute error, in months")
     print(pd.DataFrame({k: {"all": e.mean(), "boys": e[boys].mean(), "girls": e[~boys].mean()}
                         for k, e in rows.items()}).T.round(2).to_string())
-    print("\nImprovement (above 0 is better)")
+    print("\nImprovement (above 0 is better). The intervals cover which X-rays were held out,")
+    print("not the luck of a single training run.")
     print(f"{name} over {other_name}: {bootstrap(second - first)}")
     print(f"average of both over {name}: {bootstrap(first - average)}")
 
@@ -118,7 +119,7 @@ def heatmaps(df, out, data_dir, cpu):
 
     device = torch.device("cuda" if torch.cuda.is_available() and not cpu else "cpu")
     ck = torch.load(out / "best.pt", map_location="cpu", weights_only=True)
-    model = BoneAgeNet(pretrained=False)
+    model = BoneAgeNet(pretrained=False, use_sex=ck.get("use_sex", True))
     model.load_state_dict(ck["model"])
     model.to(device).eval()
 

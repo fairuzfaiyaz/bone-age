@@ -31,7 +31,7 @@ class Predictor:
         self.size, self.contrast = ck["size"], ck.get("contrast", False)
         self.mean, self.std = ck["mean"], ck["std"]
         self.device = torch.device("cuda" if torch.cuda.is_available() and not cpu else "cpu")
-        self.model = BoneAgeNet(pretrained=False)
+        self.model = BoneAgeNet(pretrained=False, use_sex=ck.get("use_sex", True))
         self.model.load_state_dict(ck["model"])
         self.model.to(self.device).eval()
         self.val = pd.read_csv(run / "val_predictions.csv")

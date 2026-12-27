@@ -29,6 +29,19 @@ The best epoch is chosen on the same validation set, so these scores are slightl
 
 Some X-rays are very faint, so a second pair of models was trained the same way on images with evened-out contrast (`--contrast`). It made no difference to the average error, so the simpler model is kept.
 
+Differences between models, on the same 1,425 validation X-rays, with 95% bootstrap intervals:
+
+| Comparison | Improvement in months |
+|---|---|
+| 512 px over 256 px | 0.62 (0.43 to 0.82) |
+| Plain 512 px over contrast evened out | 0.00 (-0.10 to 0.11) |
+| Average of both 512 px models over the plain one | 0.06 (0.00 to 0.12) |
+
+Two limits apply:
+
+- The 512 px model starts from the 256 px model's weights, so it also had 10 more epochs of training. The gain can't be put down to image size alone.
+- Each model was trained once. The intervals cover which X-rays were held out, not the luck of a single training run.
+
 ### What the model gets wrong
 
 - **Younger boys look too old to it.** Boys with a true bone age of 2 to 10 years are guessed 4 to 7 months too old on average.
