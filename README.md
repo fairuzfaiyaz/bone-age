@@ -21,7 +21,7 @@ Mean absolute error on the validation set, in months. Lower is better.
 |---|---|---|---|
 | Always the average | 33.5 | 35.9 | 30.8 |
 | Average for the child's sex | 32.2 | 33.6 | 30.6 |
-| ResNet-50 + sex, 256 px | to come | to come | to come |
+| ResNet-50 + sex, 256 px | 6.76 | 6.48 | 7.09 |
 | ResNet-50 + sex, 512 px | to come | to come | to come |
 
 The best epoch is chosen on the same validation set, so these scores are slightly optimistic.
