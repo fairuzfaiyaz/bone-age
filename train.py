@@ -28,6 +28,7 @@ def parse_args():
     p.add_argument("--effective-batch", type=int, default=16, help="images per weight update")
     p.add_argument("--amp", choices=["auto", "on", "off"], default="auto",
                    help="16-bit precision; auto turns it off on GTX 16 cards, which can give NaN, and tests it on others")
+    p.add_argument("--contrast", action="store_true", help="even out the contrast of faint X-rays")
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--data", default="data", help="dataset folder")
     p.add_argument("--init", help="start from the weights of an earlier run")
@@ -116,7 +117,7 @@ def main():
     df = pd.read_csv("outputs/split.csv")
     stats = json.loads(Path("outputs/target_stats.json").read_text())
     mean, std = stats["mean"], stats["std"]
-    cache = build_cache(df.id, a.data, a.size)
+    cache = build_cache(df.id, a.data, a.size, a.contrast)
     df["row"] = np.arange(len(df))
     if a.limit:
         df = df.sample(min(a.limit, len(df)), random_state=0)
@@ -159,6 +160,8 @@ def main():
         ck = torch.load(out / "last.pt", map_location=device, weights_only=True)
         if (ck["size"], ck["epochs"]) != (a.size, a.epochs):
             raise SystemExit(f"This run used --size {ck['size']} --epochs {ck['epochs']}. Use the same values.")
+        if ck.get("contrast", False) != a.contrast:
+            raise SystemExit(f"This run was started {'without' if a.contrast else 'with'} --contrast. Do the same now.")
         model.load_state_dict(ck["model"])
         opt.load_state_dict(ck["opt"])
         sched.load_state_dict(ck["sched"])
@@ -203,7 +206,8 @@ def main():
         print(f"epoch {epoch + 1}/{a.epochs}  train {history[-1]['train']:.1f}  val {mae['all']:.2f} months "
               f"(boys {mae['boys']:.2f}, girls {mae['girls']:.2f})  {minutes:.1f} min", flush=True)
 
-        info = {"model": model.state_dict(), "size": a.size, "mean": mean, "std": std}
+        info = {"model": model.state_dict(), "size": a.size, "contrast": a.contrast,
+                "mean": mean, "std": std}
         if mae["all"] < best:
             best = mae["all"]
             torch.save(info, out / "best.pt")
