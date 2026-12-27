@@ -2,6 +2,7 @@
 
 python analyze.py --name r256              errors by age and sex; light enough to run during training
 python analyze.py --name r256 --heatmaps   also draws Grad-CAM heatmaps; run it when the GPU is free
+python analyze.py --name r512c --compare r512   is the first run really better than the second?
 """
 import argparse
 from pathlib import Path
@@ -56,6 +57,21 @@ def errors_by_age(df, out):
     print(worst.round(1).to_string(index=False))
 
 
+def compare(df, other_name):
+    """Paired bootstrap: could the difference between two runs be down to which X-rays were held out?"""
+    other = pd.read_csv(Path("outputs") / other_name / "val_predictions.csv")
+    both = df.merge(other[["id", "pred"]], on="id", suffixes=("", "_other"), validate="one_to_one")
+    if len(both) != len(df) or len(both) != len(other):
+        raise SystemExit("The two runs used different validation images, so they can't be compared.")
+    diff = ((both.pred_other - both.boneage).abs() - both.abs_error).to_numpy()
+    rng = np.random.default_rng(0)
+    means = np.array([rng.choice(diff, len(diff)).mean() for _ in range(5000)])
+    low, high = np.percentile(means, [2.5, 97.5])
+    print(f"\nImprovement over {other_name}: {diff.mean():+.2f} months (95% interval {low:+.2f} to {high:+.2f})")
+    print("The interval includes 0, so this isn't clear evidence of a difference." if low <= 0 <= high
+          else "The interval doesn't include 0, so the difference is unlikely to be chance.")
+
+
 def grad_cam(model, x, male):
     """Grad-CAM on the last convolutional block.
 
@@ -94,7 +110,7 @@ def heatmaps(df, out, data_dir, cpu):
     model.to(device).eval()
 
     split = pd.read_csv("outputs/split.csv")
-    images = np.load(build_cache(split.id, data_dir, ck["size"]), mmap_mode="r")
+    images = np.load(build_cache(split.id, data_dir, ck["size"], ck.get("contrast", False)), mmap_mode="r")
     row = dict(zip(split.id, range(len(split))))
 
     # Typical cases: in each quarter of the age range, the X-ray whose error is closest to the median
@@ -130,6 +146,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--name", required=True, help="the run to look at, in outputs/<name>")
     p.add_argument("--heatmaps", action="store_true")
+    p.add_argument("--compare", metavar="NAME", help="another run to compare with")
     p.add_argument("--cpu", action="store_true", help="draw the heatmaps without the GPU")
     p.add_argument("--data", default="data", help="dataset folder")
     a = p.parse_args()
@@ -142,6 +159,8 @@ def main():
     df["abs_error"] = df.error.abs()
     print(f"{a.name}: {len(df):,} validation images, mean absolute error {df.abs_error.mean():.2f} months")
     errors_by_age(df, out)
+    if a.compare:
+        compare(df, a.compare)
     if a.heatmaps:
         heatmaps(df, out, a.data, a.cpu)
     print(f"\nCharts saved in {out}")

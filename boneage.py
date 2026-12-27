@@ -11,7 +11,16 @@ IMAGENET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 IMAGENET_STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
 
 
-def load_hand(path, size):
+def even_contrast(img):
+    """Brighten faint X-rays: stretch the gray range, then even out local contrast."""
+    content = img[img > 8]               # leaves out the black padding
+    if content.size:
+        low, high = np.percentile(content, [1, 99])
+        img = np.clip((img.astype(np.float32) - low) / max(high - low, 1) * 255, 0, 255).astype(np.uint8)
+    return cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(img)
+
+
+def load_hand(path, size, contrast=False):
     """Read an X-ray, pad it to a square so the hand isn't squashed, then resize."""
     # np.fromfile + imdecode also works for Windows folders with non-English letters.
     img = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_GRAYSCALE)
@@ -21,14 +30,16 @@ def load_hand(path, size):
     s = max(h, w)
     pad = np.zeros((s, s), np.uint8)
     pad[(s - h) // 2:(s - h) // 2 + h, (s - w) // 2:(s - w) // 2 + w] = img
-    return cv2.resize(pad, (size, size), interpolation=cv2.INTER_AREA)
+    img = cv2.resize(pad, (size, size), interpolation=cv2.INTER_AREA)
+    return even_contrast(img) if contrast else img
 
 
-def build_cache(ids, data_dir, size, cache_dir="cache"):
+def build_cache(ids, data_dir, size, contrast=False, cache_dir="cache"):
     """Resize every image once and store the result, so training doesn't decode full X-rays."""
     cache_dir = Path(cache_dir)
     cache_dir.mkdir(exist_ok=True)
-    file, ids_file = cache_dir / f"hands_{size}.npy", cache_dir / f"hands_{size}_ids.npy"
+    name = f"hands_{size}_contrast" if contrast else f"hands_{size}"
+    file, ids_file = cache_dir / f"{name}.npy", cache_dir / f"{name}_ids.npy"
     ids = np.asarray(ids)
     if file.exists() and ids_file.exists() and np.array_equal(np.load(ids_file), ids):
         return file
@@ -44,7 +55,7 @@ def build_cache(ids, data_dir, size, cache_dir="cache"):
     out = np.lib.format.open_memmap(file, mode="w+", dtype=np.uint8, shape=(len(ids), size, size))
 
     def work(k):
-        out[k] = load_hand(paths[ids[k]], size)
+        out[k] = load_hand(paths[ids[k]], size, contrast)
 
     with ThreadPoolExecutor(4) as pool:
         for n, _ in enumerate(pool.map(work, range(len(ids))), 1):
