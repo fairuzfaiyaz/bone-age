@@ -74,6 +74,15 @@ Each run prints the time left in the epoch, so you can see early how long it wil
 
 Turn off sleep in Windows power settings during long runs, and close games and other programs that use the GPU. The resized images take up to 4 GB more disk space in a `cache` folder.
 
+## 7. Look at the results
+
+```powershell
+.\.venv\Scripts\python analyze.py --name r256
+.\.venv\Scripts\python analyze.py --name r256 --heatmaps
+```
+
+The first command shows which ages the model gets wrong, and can run while another model trains. The second also draws heatmaps of where the model looks. Run that one when the GPU is free. Both save their charts in `outputs/r256`.
+
 ## If something goes wrong
 
 - **The download asks you to sign in or gives a 401 or 403 error.** Public datasets normally need no account. If it happens, download the zip from https://www.kaggle.com/datasets/kmader/rsna-bone-age in your browser, unzip it, and put that folder's path in `DATA_DIR` in the notebook's first code cell.

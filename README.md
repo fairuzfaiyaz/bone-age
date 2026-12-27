@@ -35,6 +35,7 @@ The best epoch is chosen on the same validation set, so these scores are slightl
 | `01-data-and-baseline.ipynb` | Downloads and checks the data, plots it, makes the split, scores the baseline |
 | `boneage.py` | Image preparation, dataset and model |
 | `train.py` | Training and evaluation |
+| `analyze.py` | Errors by age and sex, and heatmaps of where the model looks |
 
 ## Data terms
 
