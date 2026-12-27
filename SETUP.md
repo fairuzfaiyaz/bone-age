@@ -83,6 +83,15 @@ Turn off sleep in Windows power settings during long runs, and close games and o
 
 The first command shows which ages the model gets wrong, and can run while another model trains. The second also draws heatmaps of where the model looks. Run that one when the GPU is free. Both save their charts in `outputs/r256`.
 
+## 8. Open the demo app
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python app.py --name r512
+```
+
+The app opens in your browser, but it runs only on your PC and nothing is uploaded. Add `--cpu` while a model is training. Press Ctrl+C in the terminal to stop it. To try it, pick any image from `data/datasets/kmader/rsna-bone-age/versions/2/boneage-training-dataset`. The validation X-rays are the ones marked `val` in `outputs/split.csv`; the others were used for training, so the app will look better on them than it really is.
+
 ## If something goes wrong
 
 - **The download asks you to sign in or gives a 401 or 403 error.** Public datasets normally need no account. If it happens, download the zip from https://www.kaggle.com/datasets/kmader/rsna-bone-age in your browser, unzip it, and put that folder's path in `DATA_DIR` in the notebook's first code cell.

@@ -47,6 +47,7 @@ In Grad-CAM heatmaps of eight validation X-rays, most of the influence falls on 
 | `boneage.py` | Image preparation, dataset and model |
 | `train.py` | Training and evaluation |
 | `analyze.py` | Errors by age and sex, and heatmaps of where the model looks |
+| `app.py` | Demo app that runs on your own PC: upload an X-ray, see the predicted bone age and a heatmap |
 
 ## Data terms
 

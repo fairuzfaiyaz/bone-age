@@ -4,3 +4,4 @@ matplotlib
 opencv-python
 kagglehub
 jupyterlab
+gradio>=6
