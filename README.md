@@ -23,8 +23,11 @@ Mean absolute error on the validation set, in months. Lower is better.
 | Average for the child's sex | 32.2 | 33.6 | 30.6 |
 | ResNet-50 + sex, 256 px | 6.76 | 6.48 | 7.09 |
 | **ResNet-50 + sex, 512 px** | **6.14** | **6.06** | **6.23** |
+| Same, with contrast evened out | 6.14 | 6.08 | 6.22 |
 
 The best epoch is chosen on the same validation set, so these scores are slightly optimistic.
+
+Some X-rays are very faint, so a second pair of models was trained the same way on images with evened-out contrast (`--contrast`). It made no difference to the average error, so the simpler model is kept.
 
 ### What the model gets wrong
 
