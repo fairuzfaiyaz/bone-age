@@ -37,6 +37,10 @@ The best epoch is chosen on the same validation set, so these scores are slightl
 
 In Grad-CAM heatmaps of eight validation X-rays, most of the influence falls on the knuckles and wrist, including the growth areas at the ends of the bones. Some also falls near the "L" marker in the image, which carries no information about age.
 
+![Eight hand X-rays with orange heatmaps, mostly over the knuckles and wrist](docs/heatmaps.png)
+
+*512 px model. Top: four typical cases. Bottom: the four largest errors. Stronger orange means more influence on the predicted age. X-rays from the RSNA Pediatric Bone Age Challenge dataset, credited below.*
+
 ## Run it
 
 [SETUP.md](SETUP.md) covers everything from installing Python to training on Windows.
@@ -49,6 +53,10 @@ In Grad-CAM heatmaps of eight validation X-rays, most of the influence falls on 
 | `analyze.py` | Errors by age and sex, and heatmaps of where the model looks |
 | `app.py` | Demo app that runs on your own PC: upload an X-ray, see the predicted bone age and a heatmap |
 
-## Data terms
+## Data credit and terms
 
-The dataset is not included here. RSNA allows [academic, educational and other non-commercial use](https://www.rsna.org/artificial-intelligence/ai-image-challenge/RSNA-Pediatric-Bone-Age-Challenge-2017) with attribution.
+The X-rays come from the RSNA Pediatric Bone Age Challenge. The full dataset isn't included here, only a few example images. You can download the images and annotations from [RSNA's challenge page](https://www.rsna.org/artificial-intelligence/ai-image-challenge/RSNA-Pediatric-Bone-Age-Challenge-2017).
+
+> Halabi SS, Prevedello LM, Kalpathy-Cramer J, et al. The RSNA Pediatric Bone Age Machine Learning Challenge. *Radiology* 2018; 290(2):498-503.
+
+[RSNA's terms](https://www.rsna.org/-/media/files/rsna/education/ai-resources-and-training/ai-image-challenge/rsna-2017-ai-challenge-terms-of-use-and-attribution_final.pdf?rev=5715628510254926bd674f01f78629d3&hash=59FCA62E83FE7C923DEABF61CB0F5A66) allow academic research, education and other non-commercial use, and forbid trying to identify or contact the patients. Anyone who shares the images again must include the link and citation above.
