@@ -27,7 +27,7 @@ def parse_args():
     p.add_argument("--batch", type=int, default=0, help="images on the GPU at once; 0 finds what fits")
     p.add_argument("--effective-batch", type=int, default=16, help="images per weight update")
     p.add_argument("--amp", choices=["auto", "on", "off"], default="auto",
-                   help="16-bit precision; auto tests it first, because it fails on some GTX 16 cards")
+                   help="16-bit precision; auto turns it off on GTX 16 cards, which can give NaN, and tests it on others")
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--data", default="data", help="dataset folder")
     p.add_argument("--init", help="start from the weights of an earlier run")
@@ -132,9 +132,10 @@ def main():
         # Without a cap, Windows quietly spills into system memory and training crawls.
         torch.cuda.set_per_process_memory_fraction(0.9)
         torch.backends.cudnn.benchmark = True
-        print(f"GPU: {torch.cuda.get_device_name()}, "
+        gpu = torch.cuda.get_device_name()
+        print(f"GPU: {gpu}, "
               f"{torch.cuda.get_device_properties(0).total_memory / 2**30:.1f} GB")
-        amp = a.amp == "on" or (a.amp == "auto" and amp_works(model, a.size, device))
+        amp = a.amp == "on" or (a.amp == "auto" and "GTX 16" not in gpu and amp_works(model, a.size, device))
         batch = a.batch or find_batch(model, a.size, device, amp, a.effective_batch)
     else:
         amp, batch = False, a.batch or 4
