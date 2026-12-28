@@ -146,3 +146,7 @@ The X-rays come from the RSNA Pediatric Bone Age Challenge. The full dataset isn
 > Halabi SS, Prevedello LM, Kalpathy-Cramer J, et al. The RSNA Pediatric Bone Age Machine Learning Challenge. *Radiology* 2018; 290(2):498-503.
 
 [RSNA's terms](https://www.rsna.org/-/media/files/rsna/education/ai-resources-and-training/ai-image-challenge/rsna-2017-ai-challenge-terms-of-use-and-attribution_final.pdf?rev=5715628510254926bd674f01f78629d3&hash=59FCA62E83FE7C923DEABF61CB0F5A66) allow academic research, education and other non-commercial use, and forbid trying to identify or contact the patients. Anyone who shares the images again must include the link and citation above.
+
+## License
+
+The code and documentation are under the [MIT License](LICENSE). It doesn't cover the X-ray images or the bone age labels, including those in `docs/heatmaps.png`, the notebook and `outputs/`. RSNA's terms above apply to them.
