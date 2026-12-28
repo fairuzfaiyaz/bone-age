@@ -1,6 +1,12 @@
 .venv/
 data/
 cache/
-outputs/
 __pycache__/
 .ipynb_checkpoints/
+.gradio/
+
+# Small result files are kept. Model weights are too big for GitHub, and quick tests aren't results.
+*.pt
+*.tmp
+outputs/*/heatmaps.png
+outputs/*test*/
