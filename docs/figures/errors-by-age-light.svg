@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" width="920" height="468" role="img" aria-label="Average signed error by true bone age for boys and girls" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="0.0" y="24.0" font-size="18" fill="#191919" text-anchor="start" font-weight="600">It guesses too old for younger boys and too young for girls aged 12 to 14</text>
+<text x="0.0" y="48.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Average error in months, final model. Above zero means the guess is too old.</text>
+<rect x="0" y="67" width="12" height="12" rx="2" fill="#257de0"/>
+<text x="18.0" y="78.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Boys</text>
+<rect x="72" y="67" width="12" height="12" rx="2" fill="#f47230"/>
+<text x="90.0" y="78.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Girls</text>
+<path d="M 64 398 H 900" stroke="#e6e6e6"/>
+<text x="52.0" y="402.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">−8</text>
+<path d="M 64 330 H 900" stroke="#e6e6e6"/>
+<text x="52.0" y="334.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">−4</text>
+<path d="M 64 194 H 900" stroke="#e6e6e6"/>
+<text x="52.0" y="198.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">+4</text>
+<path d="M 64 126 H 900" stroke="#e6e6e6"/>
+<text x="52.0" y="130.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">+8</text>
+<text x="52.0" y="266.0" font-size="13" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<path d="M 91.2 262 v -116.7 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#257de0"/>
+<path d="M 117.2 262 v -30.0 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#f47230"/>
+<text x="116.2" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">2–4</text>
+<path d="M 195.8 262 v -67.4 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#257de0"/>
+<path d="M 221.8 262 v -31.7 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#f47230"/>
+<text x="220.8" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">4–6</text>
+<path d="M 300.2 262 v -75.9 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#257de0"/>
+<path d="M 326.2 262 v -9.6 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#f47230"/>
+<text x="325.2" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">6–8</text>
+<path d="M 404.8 262 v -77.6 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#257de0"/>
+<path d="M 430.8 262 v 4.5 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#f47230"/>
+<text x="429.8" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">8–10</text>
+<path d="M 509.2 262 v -31.7 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#257de0"/>
+<path d="M 535.2 262 v 6.2 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#f47230"/>
+<text x="534.2" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">10–12</text>
+<path d="M 613.8 262 v -0.0 q 0 -1.5 1.5 -1.5 h 21.0 q 1.5 0 1.5 1.5 V 262 Z" fill="#257de0"/>
+<path d="M 639.8 262 v 65.7 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#f47230"/>
+<text x="638.8" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">12–14</text>
+<path d="M 718.2 262 v 28.3 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#257de0"/>
+<path d="M 744.2 262 v -0.0 q 0 -1.7 1.7 -1.7 h 20.6 q 1.7 0 1.7 1.7 V 262 Z" fill="#f47230"/>
+<text x="743.2" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">14–16</text>
+<path d="M 822.8 262 v -33.4 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#257de0"/>
+<path d="M 848.8 262 v 99.7 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#f47230"/>
+<text x="847.8" y="432.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">16–18</text>
+<path d="M 64 262 H 900" stroke="#c4c4c4"/>
+<text x="482.0" y="456.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">True bone age, years</text>
+</svg>
