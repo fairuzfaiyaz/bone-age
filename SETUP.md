@@ -83,7 +83,15 @@ Turn off sleep in Windows power settings during long runs, and close games and o
 
 The first command shows which ages the model gets wrong, and can run while another model trains. The second also draws heatmaps of where the model looks. Run that one when the GPU is free. Both save their charts in `outputs/r256`.
 
-## 8. Open the demo app
+## 8. Test on X-rays from outside the project
+
+```powershell
+.\.venv\Scripts\python evaluate.py --names r512 r256
+```
+
+This downloads RSNA's separate validation set (1.1 GB) the first time and scores the models on it. The first name is the main model, and the others are compared with it.
+
+## 9. Open the demo app
 
 ```powershell
 .\.venv\Scripts\python -m pip install -r requirements.txt
