@@ -19,19 +19,19 @@ Learning, research and demonstration.
 
 ## How well it works
 
-| Group | X-rays | Average error, months |
-|---|---|---|
-| All | 1,425 | 6.14 |
-| Boys | 771 | 6.06 |
-| Girls | 654 | 6.23 |
+| Group | Outside test X-rays | Average error, months | Validation X-rays | Average error, months |
+|---|---|---|---|---|
+| All | 1,425 | 6.30 | 1,425 | 6.14 |
+| Boys | 773 | 5.85 | 771 | 6.06 |
+| Girls | 652 | 6.83 | 654 | 6.23 |
 
-It is most accurate at 14 to 16 years (3.7 months for boys, 3.8 for girls) and least accurate for boys of 8 to 10 (9.6 months).
+The outside test is RSNA's separate validation set, which wasn't used in training or for choosing the model. There, 59% of guesses are within 6 months, 86% within 1 year and 99% within 2 years.
 
 ## Known weaknesses
 
-- It guesses 4 to 7 months too old, on average, for boys aged 2 to 10.
-- It guesses 4 months too young, on average, for girls aged 12 to 14.
+- It guesses 4 to 9 months too old, on average, for boys aged 2 to 6.
+- It guesses 4 to 6 months too young, on average, for girls aged 12 to 14.
 - It has seen very few children under 2 or over 18.
-- Single guesses can be far off. The largest validation error is 45 months.
+- Single guesses can be far off. The largest error is 46 months.
 - It pays some attention to the "L" marker on the X-ray, which says nothing about age.
-- It hasn't been tested on X-rays from other hospitals or countries, or on children with bone diseases as a separate group.
+- The outside test comes from the same challenge as the training X-rays. It hasn't been tested on X-rays from other hospitals or countries, or on children with bone diseases as a separate group.

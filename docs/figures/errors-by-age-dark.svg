@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" width="920" height="468" role="img" aria-label="Average signed error by true bone age for boys and girls" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-<text x="0.0" y="24.0" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">It guesses too old for younger boys and too young for girls aged 12 to 14</text>
-<text x="0.0" y="48.0" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Average error in months, final model. Above zero means the guess is too old.</text>
+<text x="0.0" y="24.0" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">It guesses too old for the youngest boys and too young for girls aged 12 to 14</text>
+<text x="0.0" y="48.0" font-size="14" fill="#9c9c9c" text-anchor="start" font-weight="400">Average error in months on RSNA’s separate X-rays, final model. Above zero means the guess is too old.</text>
 <rect x="0" y="67" width="12" height="12" rx="2" fill="#338ced"/>
 <text x="18.0" y="78.0" font-size="14" fill="#efefef" text-anchor="start" font-weight="400">Boys</text>
 <rect x="72" y="67" width="12" height="12" rx="2" fill="#e76624"/>
@@ -14,29 +14,29 @@
 <path d="M 64 126 H 900" stroke="#262c36"/>
 <text x="52.0" y="130.0" font-size="13" fill="#9c9c9c" text-anchor="end" font-weight="400">+8</text>
 <text x="52.0" y="266.0" font-size="13" fill="#9c9c9c" text-anchor="end" font-weight="400">0</text>
-<path d="M 91.2 262 v -116.7 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
-<path d="M 117.2 262 v -30.0 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#e76624"/>
+<path d="M 91.2 262 v -155.8 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
+<path d="M 117.2 262 v -24.9 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#e76624"/>
 <text x="116.2" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">2–4</text>
-<path d="M 195.8 262 v -67.4 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
-<path d="M 221.8 262 v -31.7 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#e76624"/>
+<path d="M 195.8 262 v -74.2 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
+<path d="M 221.8 262 v -48.7 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#e76624"/>
 <text x="220.8" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">4–6</text>
-<path d="M 300.2 262 v -75.9 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
-<path d="M 326.2 262 v -9.6 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#e76624"/>
+<path d="M 300.2 262 v -0.0 q 0 -1.7 1.7 -1.7 h 20.6 q 1.7 0 1.7 1.7 V 262 Z" fill="#338ced"/>
+<path d="M 326.2 262 v -2.8 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#e76624"/>
 <text x="325.2" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">6–8</text>
-<path d="M 404.8 262 v -77.6 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
-<path d="M 430.8 262 v 4.5 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
+<path d="M 404.8 262 v -13.0 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
+<path d="M 430.8 262 v -13.0 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#e76624"/>
 <text x="429.8" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">8–10</text>
-<path d="M 509.2 262 v -31.7 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
-<path d="M 535.2 262 v 6.2 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
+<path d="M 509.2 262 v -23.2 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
+<path d="M 535.2 262 v 16.4 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
 <text x="534.2" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">10–12</text>
-<path d="M 613.8 262 v -0.0 q 0 -1.5 1.5 -1.5 h 21.0 q 1.5 0 1.5 1.5 V 262 Z" fill="#338ced"/>
-<path d="M 639.8 262 v 65.7 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
+<path d="M 613.8 262 v -0.0 q 0 -1.7 1.7 -1.7 h 20.6 q 1.7 0 1.7 1.7 V 262 Z" fill="#338ced"/>
+<path d="M 639.8 262 v 96.3 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
 <text x="638.8" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">12–14</text>
-<path d="M 718.2 262 v 28.3 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#338ced"/>
-<path d="M 744.2 262 v -0.0 q 0 -1.7 1.7 -1.7 h 20.6 q 1.7 0 1.7 1.7 V 262 Z" fill="#e76624"/>
+<path d="M 718.2 262 v 26.6 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#338ced"/>
+<path d="M 744.2 262 v 9.6 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
 <text x="743.2" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">14–16</text>
-<path d="M 822.8 262 v -33.4 q 0 -4.0 4.0 -4.0 h 16.0 q 4.0 0 4.0 4.0 V 262 Z" fill="#338ced"/>
-<path d="M 848.8 262 v 99.7 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
+<path d="M 822.8 262 v 1.1 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#338ced"/>
+<path d="M 848.8 262 v 118.4 q 0 4.0 4.0 4.0 h 16.0 q 4.0 0 4.0 -4.0 V 262 Z" fill="#e76624"/>
 <text x="847.8" y="432.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">16–18</text>
 <path d="M 64 262 H 900" stroke="#4a515c"/>
 <text x="482.0" y="456.0" font-size="13" fill="#9c9c9c" text-anchor="middle" font-weight="400">True bone age, years</text>
