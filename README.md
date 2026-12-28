@@ -24,8 +24,11 @@ Mean absolute error on the validation set, in months. Lower is better.
 | ResNet-50 + sex, 256 px | 6.76 | 6.48 | 7.09 |
 | **ResNet-50 + sex, 512 px** | **6.14** | **6.06** | **6.23** |
 | Same, with contrast evened out | 6.14 | 6.08 | 6.22 |
+| Same, without the sex input | 7.94 | 7.61 | 8.32 |
 
 The best epoch is chosen on the same validation set, so these scores are slightly optimistic.
+
+**The sex input matters most.** Hiding the child's sex from the same network, trained the same way, raises the error by 1.80 months. The 256 px models show the same effect: 6.76 with it and 8.77 without.
 
 Some X-rays are very faint, so a second pair of models was trained the same way on images with evened-out contrast (`--contrast`). It made no difference to the average error, so the simpler model is kept.
 
@@ -33,6 +36,7 @@ Differences between models, on the same 1,425 validation X-rays, with 95% bootst
 
 | Comparison | Improvement in months |
 |---|---|
+| 512 px with the sex input over without it | 1.80 (1.52 to 2.09) |
 | 512 px over 256 px | 0.62 (0.43 to 0.82) |
 | Plain 512 px over contrast evened out | 0.00 (-0.10 to 0.11) |
 | Average of both 512 px models over the plain one | 0.06 (0.00 to 0.12) |
