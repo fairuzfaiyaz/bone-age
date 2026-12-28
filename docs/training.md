@@ -10,16 +10,23 @@
 
 Six models were trained, each for 10 epochs. Each 512 px model starts from the weights of the 256 px model in the row above it.
 
-| Run | Images | Knows the sex | Contrast evened out | Minutes per epoch | Hours | Best epoch | Error, months |
-|---|---|---|---|---|---|---|---|
-| `r256` | 256 px | yes | no | 3.5 to 3.9 | about 0.6 | 10 | 6.76 |
-| **`r512`** (final) | 512 px | yes | no | about 14 | about 2.3 | 10 | **6.14** |
-| `r256c` | 256 px | yes | yes | 3.5 to 3.8 | 0.6 | 9 | 6.73 |
-| `r512c` | 512 px | yes | yes | 14.1 to 14.7 | 2.4 | 9 | 6.14 |
-| `r256n` | 256 px | no | no | 3.5 to 3.8 | 0.6 | 10 | 8.77 |
-| `r512n` | 512 px | no | no | 13.9 to 14.3 | 2.3 | 10 | 7.94 |
+| Run | Images | Knows the sex | Contrast evened out | Minutes per epoch | Hours | Best epoch | Validation error | Outside test error |
+|---|---|---|---|---|---|---|---|---|
+| `r256` | 256 px | yes | no | 3.5 to 3.9 | 0.59 | 10 | 6.76 | 7.18 |
+| **`r512`** (final) | 512 px | yes | no | 13.8 to 14.2 | 2.31 | 10 | **6.14** | **6.30** |
+| `r256c` | 256 px | yes | yes | 3.5 to 3.8 | 0.59 | 9 | 6.73 | 7.07 |
+| `r512c` | 512 px | yes | yes | 14.1 to 14.7 | 2.38 | 9 | 6.14 | 6.23 |
+| `r256n` | 256 px | no | no | 3.5 to 3.8 | 0.58 | 10 | 8.77 | 9.25 |
+| `r512n` | 512 px | no | no | 13.9 to 14.3 | 2.33 | 10 | 7.94 | 8.23 |
 
-**In total, 60 epochs took about 9 hours.** Each epoch's time includes scoring the 1,425 validation X-rays. It leaves out the dataset download (9.3 GB, about 10 minutes) and preparing the resized images, which happens once per image size and contrast setting.
+**In total, 60 epochs took 8.8 hours.** The final model took 2.9 of them: `r256`, then `r512`. Errors are in months. Each epoch's time includes scoring the 1,425 validation X-rays. It leaves out the dataset download (9.3 GB, about 10 minutes) and preparing the resized images, which happens once per image size and contrast setting.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/learning-curve-dark.svg">
+  <img src="figures/learning-curve-light.svg" width="100%" alt="Training and validation error over 20 epochs. Validation error falls from 9.8 to 6.8 months at 256 px, then to 6.1 at 512 px.">
+</picture>
+
+The numbers behind this chart are in `outputs/<run>/history.csv`.
 
 ## Settings
 
@@ -42,6 +49,8 @@ These are the same in every run.
 
 ## Commands
 
+The last command is the outside test.
+
 ```powershell
 .\.venv\Scripts\python train.py --name r256 --size 256 --epochs 10 --amp off
 .\.venv\Scripts\python train.py --name r512 --size 512 --epochs 10 --amp off --init outputs/r256/best.pt
@@ -51,4 +60,6 @@ These are the same in every run.
 
 .\.venv\Scripts\python train.py --name r256n --size 256 --epochs 10 --amp off --no-sex
 .\.venv\Scripts\python train.py --name r512n --size 512 --epochs 10 --amp off --no-sex --init outputs/r256n/best.pt
+
+.\.venv\Scripts\python evaluate.py --names r512 r512n r512c r256 r256n r256c
 ```

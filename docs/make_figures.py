@@ -3,7 +3,6 @@
 python docs/make_figures.py
 """
 import argparse
-import json
 import math
 from pathlib import Path
 
@@ -108,10 +107,10 @@ def banner(best, images, hours):
             text(72, 128, "Bone age from hand X-rays", 50, "#ffffff", weight=700),
             text(72, 172, "A neural network that estimates how mature a child’s bones are,", 21, "#b9c8e0"),
             text(72, 201, "trained at home on a 4 GB graphics card.", 21, "#b9c8e0")]
-    for x, big, small in [(72, f"{best:.2f} months", "average error"), (372, f"{images:,}", "X-rays held out to check it"),
+    for x, big, small in [(72, f"{best:.2f} months", "average error"), (372, f"{images:,}", "new X-rays to test it"),
                           (662, f"{hours:.0f} hours", "to train the final model")]:
         body += [text(x, 296, big, 38, "#ffffff", weight=700), text(x, 326, small, 17, "#8ea4c6")]
-    return svg(w, h, f"Bone age from hand X-rays: {best:.2f} months average error on {images:,} held-out X-rays",
+    return svg(w, h, f"Bone age from hand X-rays: {best:.2f} months average error on {images:,} new X-rays",
                body + ["</g>"])
 
 
@@ -176,7 +175,7 @@ def model_errors(t, rows):
     scale = (right - left) / max(v for _, v, _ in rows)
     body = [text(0, 24, "The final model is off by about 6 months, against 34 for guessing the average",
                  18, t["ink"], weight=600),
-            text(0, 48, "Average error in months on the 1,425 validation X-rays. Shorter is better.", 14, t["muted"])]
+            text(0, 48, "Average error in months on RSNA’s 1,425 separate X-rays. Shorter is better.", 14, t["muted"])]
     for k, (label, v, final) in enumerate(rows):
         y, width = top + step * k, v * scale
         body.append(text(left - 14, y + 16, label, 14, t["ink"], "end", 700 if final else 400))
@@ -195,14 +194,23 @@ def legend(t, x, y):
             text(x + 90, y, "Girls", 14, t["ink"])]
 
 
+def by_age(df):
+    """Number of X-rays and average signed error for boys and girls in two-year groups."""
+    df = df.assign(band=df.boneage // 24, sex=np.where(df.male == 1, "boys", "girls"), error=df.pred - df.boneage)
+    table = df.groupby(["band", "sex"]).error.agg(images="size", mean_error="mean").unstack("sex")
+    table.index = [f"{2 * b}–{2 * b + 2}" for b in table.index]
+    table.columns = [f"{sex}_{what}" for what, sex in table.columns]
+    return table
+
+
 def errors_by_age(t, table):
     """Average signed error in each two-year group with at least 10 X-rays."""
     table = table[(table.boys_images >= 10) & (table.girls_images >= 10)]
     left, right, zero, unit = 64, 900, 262, 17
     band = (right - left) / len(table)
-    body = [text(0, 24, "It guesses too old for younger boys and too young for girls aged 12 to 14",
+    body = [text(0, 24, "It guesses too old for the youngest boys and too young for girls aged 12 to 14",
                  18, t["ink"], weight=600),
-            text(0, 48, "Average error in months, final model. Above zero means the guess is too old.", 14, t["muted"]),
+            text(0, 48, "Average error in months on RSNA’s separate X-rays, final model. Above zero means the guess is too old.", 14, t["muted"]),
             *legend(t, 0, 78)]
     for v in (-8, -4, 4, 8):
         y = zero - v * unit
@@ -265,7 +273,7 @@ def predicted_vs_true(t, df):
     S = lambda v: v / 240 * side
     mae = (df.pred - df.boneage).abs()
     body = [text(0, 24, "Most guesses land close to the true bone age", 18, t["ink"], weight=600),
-            text(0, 48, f"{len(df):,} validation X-rays, final model. On the line, the guess is exact.", 14, t["muted"]),
+            text(0, 48, f"{len(df):,} X-rays from RSNA’s separate set, final model. On the line, the guess is exact.", 14, t["muted"]),
             *legend(t, left + side - 126, 78)]
     for v in range(0, 241, 48):
         body.append(f'<path d="M {left} {top + side - S(v):.1f} H {left + side} M {left + S(v):.1f} {top} V {top + side}" '
@@ -296,21 +304,20 @@ def main():
     a = p.parse_args()
     runs, to = Path(a.outputs), Path(a.to)
     to.mkdir(parents=True, exist_ok=True)
-    history = {n: pd.read_csv(runs / n / "history.csv") for n in ("r256", "r512", "r256n", "r512n")}
-    best = {n: h["all"].min() for n, h in history.items()}
+    history = {n: pd.read_csv(runs / n / "history.csv") for n in ("r256", "r512")}
     hours = (history["r256"].minutes.sum() + history["r512"].minutes.sum()) / 60
-    val = pd.read_csv(runs / "split.csv").query("split == 'val'")
-    mean = json.loads((runs / "target_stats.json").read_text())["mean"]
-    rows = [("Always guess the average", float(np.abs(val.boneage - mean).mean()), False),
-            ("256 px, sex hidden", best["r256n"], False), ("512 px, sex hidden", best["r512n"], False),
-            ("256 px", best["r256"], False), ("512 px (final model)", best["r512"], True)]
+    test = pd.read_csv(runs / "r512" / "test_predictions.csv")
+    scores = pd.read_csv(runs / "test_results.csv", index_col="model")["all"]
+    rows = [("Always guess the average", scores["always the average"], False),
+            ("256 px, sex hidden", scores["r256n"], False), ("512 px, sex hidden", scores["r512n"], False),
+            ("256 px", scores["r256"], False), ("512 px (final model)", scores["r512"], True)]
 
-    (to / "banner.svg").write_text(banner(best["r512"], len(val), hours), encoding="utf-8")
+    (to / "banner.svg").write_text(banner(scores["r512"], len(test), hours), encoding="utf-8")
     for name, t in THEMES.items():
         figures = {"pipeline": pipeline(t), "model-errors": model_errors(t, rows),
-                   "errors-by-age": errors_by_age(t, pd.read_csv(runs / "r512" / "errors_by_age.csv", index_col=0)),
+                   "errors-by-age": errors_by_age(t, by_age(test)),
                    "learning-curve": learning_curve(t, [history["r256"], history["r512"]]),
-                   "predicted-vs-true": predicted_vs_true(t, pd.read_csv(runs / "r512" / "val_predictions.csv"))}
+                   "predicted-vs-true": predicted_vs_true(t, test)}
         for figure, content in figures.items():
             (to / f"{figure}-{name}.svg").write_text(content, encoding="utf-8")
     print(f"Figures saved in {to}")
