@@ -20,12 +20,13 @@ def even_contrast(img):
     return cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(img)
 
 
-def load_hand(path, size, contrast=False):
-    """Read an X-ray, pad it to a square so the hand isn't squashed, then resize."""
+def load_hand(source, size, contrast=False):
+    """Read an X-ray from a path or from bytes, pad it to a square so the hand isn't squashed, then resize."""
     # np.fromfile + imdecode also works for Windows folders with non-English letters.
-    img = cv2.imdecode(np.fromfile(path, np.uint8), cv2.IMREAD_GRAYSCALE)
+    data = np.frombuffer(source, np.uint8) if isinstance(source, bytes) else np.fromfile(source, np.uint8)
+    img = cv2.imdecode(data, cv2.IMREAD_GRAYSCALE)
     if img is None:
-        raise ValueError(f"Could not read image: {path}")
+        raise ValueError("Could not read this image" if isinstance(source, bytes) else f"Could not read image: {source}")
     h, w = img.shape
     s = max(h, w)
     pad = np.zeros((s, s), np.uint8)
